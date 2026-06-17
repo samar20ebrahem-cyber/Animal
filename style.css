@@ -1,0 +1,165 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to right, #0f172a, #000000);
+    color: white;
+    min-height: 100vh;
+}
+
+/* =============== NAVBAR =============== */
+.navbar {
+    background: #0f172a;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    border-bottom: 2px solid #aac55a;
+    height: 86px;
+}
+
+.logo h2 {
+    color: #e3ac46;
+    font-size: 1.8rem;
+}
+
+.active {
+    background: #aac55a;
+    color: #0f172a;
+    font-weight: bold;
+}
+
+/* =============== HERO TEXT =============== */
+.text {
+    text-align: center;
+    padding: 20px;
+}
+
+.text h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.text h1 span {
+    color: #15ac74;
+}
+
+.text p {
+    font-size: 1.1rem;
+    color: #ddd;
+}
+
+/* =============== CARDS CONTAINER =============== */
+.conteneir {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    padding: 40px 5%;
+    max-width: 1400px;
+    margin: 70px auto;
+}
+
+/* Card Styles */
+.card {
+    perspective: 1000px;
+    height: 350px;
+}
+
+.inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.card:hover .inner {
+    transform: rotateY(180deg);
+}
+
+.front, .back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.front {
+    background: #1e2937;
+}
+
+.front img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+.front h2 {
+    text-align: center;
+    padding: 15px;
+    font-size: 1.5rem;
+}
+
+.back {
+    background: linear-gradient(135deg, #1e2937, #334155);
+    transform: rotateY(180deg);
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.back h2, .back h3 {
+    margin-bottom: 12px;
+    color: #aac55a;
+}
+
+/* =============== RESPONSIVE =============== */
+
+/* Mobile */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 12px 5%;
+        flex-direction: column;
+        gap: 12px;
+        height: 150px;
+        
+    }
+
+    .text h1 {
+        font-size: 2rem;
+    }
+
+    .conteneir {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        padding: 20px 5%;
+        gap: 20px;
+        margin-top: 120px;
+    }
+
+    .card {
+        height: 380px;
+    }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+    .conteneir {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+   
+}
